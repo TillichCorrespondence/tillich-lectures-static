@@ -30,7 +30,7 @@ for x in files:
         try:
             data[new_key]["docs"][xml_id].add(extract_fulltext(rs))
         except KeyError:
-            data[new_key]["docs"][xml_id].add(extract_fulltext(rs))
+            data[new_key]["docs"][xml_id] = [(extract_fulltext(rs))]
         rs.attrib["ref"] = f"#{new_key}"
     doc.tree_to_file(x)
 
