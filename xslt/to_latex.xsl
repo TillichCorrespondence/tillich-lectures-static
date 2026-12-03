@@ -17,6 +17,7 @@
 \setotherlanguage{russian}
 \setotherlanguage[variant=ancient]{greek}
 \newfontfamily\greekfont[Script=Greek]{FreeSerif}
+\newfontfamily\russianfont[Script=Cyrillic, Language=Russian]{CMU Serif}
 
 \usepackage{fancyhdr} 
 \usepackage{geometry} 
