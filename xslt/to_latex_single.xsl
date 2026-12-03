@@ -30,8 +30,10 @@
 \usepackage{polyglossia}     % For multilingual support
 \setmainlanguage{german}  % Set main language
 \setotherlanguage{greek}  % Set other language
+\setotherlanguage{russian}
 \setotherlanguage[variant=ancient]{greek}
 \newfontfamily\greekfont[Script=Greek]{FreeSerif}
+\newfontfamily\russianfont[Script=Cyrillic, Language=Russian]{CMU Serif}
 
 \usepackage{fancyhdr} 
 \usepackage{geometry} 
@@ -251,10 +253,15 @@ Harvard University, 1955-56}
      <xsl:text>\textit {</xsl:text><xsl:apply-templates/><xsl:text>}</xsl:text>  
 </xsl:template>
 
- <!-- Foreign text (Greek) -->
+<!-- Foreign text (Greek) -->
     <xsl:template match="tei:foreign[@xml:lang='gre']">
         <xsl:text>\begin{greek}</xsl:text><xsl:apply-templates/><xsl:text>\end{greek}</xsl:text>
     </xsl:template>
+
+<!-- Foreign text (Russian) -->
+<xsl:template match="tei:foreign[@xml:lang='ru']">
+    <xsl:text>\begin{russian}</xsl:text><xsl:apply-templates/><xsl:text>\end{russian}</xsl:text>
+</xsl:template>
 
 <xsl:template match="tei:note">
 \footnote{<xsl:apply-templates/>}
@@ -276,6 +283,19 @@ Harvard University, 1955-56}
 
 <xsl:template match="tei:corr" mode="choice-with-sic-and-corr">
 <xsl:apply-templates select="child::node()"/>
+</xsl:template>
+
+<xsl:template match="tei:rs">
+<xsl:choose>
+<xsl:when test="exists(@rend) and (@rend = 'italics')">
+<xsl:text>\textit{</xsl:text>
+<xsl:apply-templates select="child::node()"/>
+<xsl:text>}</xsl:text>
+</xsl:when>
+<xsl:otherwise>
+<xsl:apply-templates select="child::node()"/>
+</xsl:otherwise>
+</xsl:choose>
 </xsl:template>
 
 </xsl:stylesheet>
