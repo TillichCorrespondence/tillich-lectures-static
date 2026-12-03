@@ -14,6 +14,7 @@
 \usepackage{polyglossia}     % For multilingual support
 \setmainlanguage{german}  % Set main language
 \setotherlanguage{greek}  % Set other language
+\setotherlanguage{russian}
 \setotherlanguage[variant=ancient]{greek}
 \newfontfamily\greekfont[Script=Greek]{FreeSerif}
 
@@ -297,7 +298,7 @@ Harvard University, 1955-56}
 </xsl:template>
 
  <!-- templates for indices - keywords and persons -->
-     <xsl:template match="tei:rs[@type]">
+<xsl:template match="tei:rs[@type]">
     <xsl:variable name="rstype" select="@type"/>    
     <xsl:variable name="rsid" select="substring-after(@ref, '#')"/>
     <xsl:variable name="ent" select="root()//tei:back//*[@xml:id=$rsid]"/>
@@ -328,7 +329,18 @@ Harvard University, 1955-56}
         <xsl:value-of select="$idxlabel"/>
         <xsl:text>}</xsl:text>
     </xsl:if>
-    <xsl:apply-templates/>
+    <!-- issue #43 start: @rend = italics on rs -->
+    <xsl:choose>
+        <xsl:when test="exists(@rend) and (@rend = 'italics')">
+<xsl:text>\textit{</xsl:text>
+<xsl:apply-templates select="child::node()"/>
+<xsl:text>}</xsl:text>
+        </xsl:when>
+        <xsl:otherwise>
+            <xsl:apply-templates/>
+        </xsl:otherwise>
+    </xsl:choose>
+    <!-- issue #43 end -->
 </xsl:template>
 
     <xsl:template match="tei:q">
@@ -351,9 +363,14 @@ Harvard University, 1955-56}
      <xsl:text>\textit {</xsl:text><xsl:apply-templates/><xsl:text>}</xsl:text>  
 </xsl:template>
 
- <!-- Foreign text (Greek) -->
+<!-- Foreign text (Greek) -->
 <xsl:template match="tei:foreign[@xml:lang='gre']">
     <xsl:text>\begin{greek}</xsl:text><xsl:apply-templates/><xsl:text>\end{greek}</xsl:text>
+</xsl:template>
+
+<!-- Foreign text (Russian) -->
+<xsl:template match="tei:foreign[@xml:lang='ru']">
+    <xsl:text>\begin{russian}</xsl:text><xsl:apply-templates/><xsl:text>\end{russian}</xsl:text>
 </xsl:template>
 
 <xsl:template match="tei:note">
