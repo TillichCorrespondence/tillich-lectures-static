@@ -41,7 +41,7 @@ jobs:
             - uses: actions/checkout@v7
             - uses: astral-sh/setup-uv@v10.4.0
             - name: Install Latex and lang packages
-              run: sudo apt-get update && sudo apt-get install texlive-xetex texlive-humanities texlive-lang-german texlive-lang-french texlive-lang-english texlive-lang-greek fonts-freefont-ttf fonts-dejavu texlive-fonts-recommended openjdk-11-jre-headless ant -y
+              run: sudo apt-get update && sudo apt-get install texlive-xetex texlive-humanities texlive-lang-german texlive-lang-french texlive-lang-english texlive-lang-greek fonts-freefont-ttf fonts-dejavu texlive-fonts-recommended fonts-cmu openjdk-11-jre-headless ant -y
             - name: Fetch the data
               run: ./shellscripts/fetch_data.sh
             - name: Typesense Index
