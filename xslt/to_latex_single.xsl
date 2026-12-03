@@ -264,7 +264,9 @@ Harvard University, 1955-56}
 </xsl:template>
 
 <xsl:template match="tei:note">
-\footnote{<xsl:apply-templates/>}
+<xsl:text>\footnote{</xsl:text>
+<xsl:apply-templates/>
+<xsl:text>}</xsl:text>
 </xsl:template>
     
     <xsl:template match="tei:head[@type='lecture']">
